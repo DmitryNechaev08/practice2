@@ -4,14 +4,19 @@
 #pragma once
 
 void ClientQueue::push(Client* ClientNew) {
-	ClientNew->next = nullptr; // следующий элемент - неизвестен
-	ClientNew->prev = tail; // прошлый элемент - последний элемент на момент создания
+	ClientNew->next = nullptr;
+	ClientNew->prev = tail;
 	if (tail == nullptr) {
-		head = tail = ClientNew; // это создание для первого элемента
+		head = tail = ClientNew;
 	}
 	else {
 		tail->next = ClientNew;
 		tail = ClientNew;
+	}
+}
+ClientQueue::~ClientQueue() {
+	while (!is_empty()) {
+		pop();
 	}
 }
 void ClientQueue::pop() {
