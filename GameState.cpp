@@ -4,7 +4,9 @@
 #include "constants.h"
 #include "ClientQueue.h"
 #include "GameState.h"
-#include <Windows.h>
+#include <vector>
+#include <iostream>
+#include <algorithm>
 
 void GameState::run() {
 	ClientQueue queue = generateQueue();
@@ -51,21 +53,29 @@ void GameState::run() {
 			continue;
 		}
 		//std::system("cls");
-		if (RB.isValidName(queue.get()->country, queue.get()->name) and
-			RB.isValidSurname(queue.get()->country, queue.get()->surname) and
-			RB.isValidRegion(queue.get()->country, queue.get()->region) and
+		//if (RB.isValidName(queue.get()->country, queue.get()->name) and
+		//	RB.isValidSurname(queue.get()->country, queue.get()->surname) and
+		//	RB.isValidRegion(queue.get()->country, queue.get()->region) and
+		//	queue.get()->age >= min_legal_age and queue.get()->age <= max_legal_age) {
+		//	std::cout << "У ГРАЖДАНИНА ВАЛИДНЫЕ ДОКУМЕНТЫ, ";
+		//	legal = 1;
+		//}
+		if (RB.isValid(queue.get()->country, queue.get()->name, "name") and
+			RB.isValid(queue.get()->country, queue.get()->surname, "surname") and
+			RB.isValid(queue.get()->country, queue.get()->region, "region") and
 			queue.get()->age >= min_legal_age and queue.get()->age <= max_legal_age) {
 			std::cout << "У ГРАЖДАНИНА ВАЛИДНЫЕ ДОКУМЕНТЫ, ";
 			legal = 1;
 		}
+
 		else {
-			if (RB.isValidName(queue.get()->country, queue.get()->name) == 0) {
+			if (RB.isValid(queue.get()->country, queue.get()->name, "name") == 0) {
 				std::cout << "У ГРАЖДАНИНА ОШИБКА В ИМЕНИ, ";
 			}
-			else if (RB.isValidSurname(queue.get()->country, queue.get()->surname) == 0) {
+			else if (RB.isValid(queue.get()->country, queue.get()->surname, "surname") == 0) {
 				std::cout << "У ГРАЖДАНИНА ОШИБКА В ФАМИЛИИ, ";
 			}
-			else if (RB.isValidRegion(queue.get()->country, queue.get()->region) == 0) {
+			else if (RB.isValid(queue.get()->country, queue.get()->region, "region") == 0) {
 				std::cout << "У ГРАЖДАНИНА ОШИБКА В РЕГИОНЕ, ";
 			}
 			else {
@@ -92,7 +102,7 @@ void GameState::run() {
 Client* GameState::generateClient(bool isLegal, const ReferenceBook & book) {
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_int_distribution<int> country_dist(0, 3);
+	std::uniform_int_distribution<int> country_dist(0, country_count-1);
 	std::string country;
 	std::string name;
 	std::string surname;
@@ -103,7 +113,7 @@ Client* GameState::generateClient(bool isLegal, const ReferenceBook & book) {
 	std::uniform_int_distribution<int> name_dist(0, book.rules.at(country).names.size() - 1);
 	std::uniform_int_distribution<int> surname_dist(0, book.rules.at(country).surnames.size() - 1);
 	std::uniform_int_distribution<int> region_dist(0, book.rules.at(country).regions.size() - 1);
-	std::uniform_int_distribution<int> age_dist(18, 70);
+	std::uniform_int_distribution<int> age_dist(min_legal_age, max_legal_age);
 
 	name = book.rules.at(country).names.at(name_dist(gen));
 	surname = book.rules.at(country).surnames.at(surname_dist(gen));

@@ -1,7 +1,6 @@
 #include <iostream>
 #include "Client.h"
 #include "ClientQueue.h"
-#pragma once
 
 void ClientQueue::push(Client* ClientNew) {
 	ClientNew->next = nullptr;

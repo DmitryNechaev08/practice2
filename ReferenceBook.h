@@ -11,7 +11,7 @@ struct CountryRules { // вынести это куда-то в h
 	void set_rules(std::vector<std::string> names_arg,
 		std::vector<std::string> surnames_arg, std::vector<std::string> regions_arg);
 	
-
+	
 };
 
 class ReferenceBook {
@@ -33,9 +33,10 @@ public:
 		.regions = {"Картофельный", "Бороздовый", "Погребной", "Урожайный"} };
 	std::map<std::string, CountryRules> rules = { {"Свекловия", sveklovia}, {"Бананзия", bananzia},
 		{"Ананасия", ananasia}, {"Картошцка", kartoshzka} };
-	bool isValidName(const std::string& country, const std::string& name);
-	bool isValidSurname(const std::string& country, const std::string& surname);
-	bool isValidRegion(const std::string& country, const std::string& region);
+	bool isValid(const std::string& country, const std::string& data, const std::string& item);
+	//bool isValidName(const std::string& country, const std::string& name);
+	//bool isValidSurname(const std::string& country, const std::string& surname);
+	//bool isValidRegion(const std::string& country, const std::string& region);
 	void printReference();
-	void getRules(std::string country);
+	//void getRules(std::string country);
 };

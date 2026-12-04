@@ -1,7 +1,5 @@
 #pragma once
-#include <iostream>
-
-class ClientQueue;
+#include <string>
 
 class Client {
 public:
@@ -13,10 +11,10 @@ public:
 	Client* next;
 	Client* prev;
 	//Client() : name("name"), surname("surname"), age(age), country("country"), region("region"), next(nullptr), prev(nullptr) {};
-	Client(std::string name_arg, std::string surname_arg, int age_arg,
-		std::string country_arg, std::string region_arg) : name(name_arg),
+	Client(const std::string& name_arg, const std::string& surname_arg, int age_arg,
+		const std::string& country_arg, const std::string& region_arg) : name(name_arg),
 		surname(surname_arg), age(age_arg), country(country_arg), region(region_arg),
-		next(nullptr), prev(nullptr) {
+		next(nullptr), prev(nullptr) {// они должны быть ссылкой
 	};
 	void print();
 };

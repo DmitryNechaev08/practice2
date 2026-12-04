@@ -1,6 +1,5 @@
 #pragma once
 #include <iostream>
-#include "Client.h"
 
 class Client;
 class ClientQueue {

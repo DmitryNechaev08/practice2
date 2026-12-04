@@ -1,5 +1,4 @@
 #include <iostream>
-#pragma once
 #include "Client.h"
 
 void Client::print() {
